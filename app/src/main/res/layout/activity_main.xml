@@ -16,9 +16,127 @@
         android:text="DocumentReminder"
         android:textSize="24sp"
         android:layout_gravity="center"
-        android:background="#c6ccca"
+        android:background="@color/headerGray"
         android:textAlignment="center"
         android:paddingVertical="8dp"
      />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="110dp"
+            android:layout_height="80dp"
+            android:orientation="vertical"
+            android:background="#cacaca"
+            android:padding="12dp"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_gravity="center"
+                android:textSize="28sp"
+                android:textFontWeight="700"
+                android:id="@+id/stat_ilosc_wszystkich_dokumentow_txt"
+            />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="dokumentów"
+            />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:orientation="vertical"
+            android:background="#BDF3AF"
+            android:layout_marginStart="4dp"
+            android:padding="12dp"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_gravity="center"
+                android:textSize="28sp"
+                android:textFontWeight="700"
+                android:id="@+id/stat_ilosc_waznych_dokumentow_txt"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="ważne"
+                />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:orientation="vertical"
+            android:background="#EFD199"
+            android:layout_marginStart="4dp"
+            android:padding="12dp"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_gravity="center"
+                android:textSize="28sp"
+                android:textFontWeight="700"
+                android:id="@+id/stat_ilosc_wygasajacych_dokumentow_txt"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="wygasa"
+                />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:orientation="vertical"
+            android:background="#FF9696"
+            android:layout_marginStart="4dp"
+            android:padding="12dp"
+            >
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:layout_gravity="center"
+                android:textSize="28sp"
+                android:textFontWeight="700"
+                android:id="@+id/stat_ilosc_niewaznych_dokumentow_txt"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="wygasło"
+                />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:textSize="16sp"
+        android:layout_marginStart="8dp"
+        android:textFontWeight="600"
+        android:text="Dokumenty wymagające uwagi:"
+        />
+
 
 </LinearLayout>
