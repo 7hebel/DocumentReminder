@@ -21,22 +21,36 @@ Zaplanowane_Przypomnienia: Zawiera informacje o zaplanowanych powiadomieniach, n
 
 ### Dokumenty: 
 id | int | auto_increment | primary_key
+
 Tytuł | string
+
 Opis | string
+
 Kategorie | string
+
 Data_wydania | date
+
 Data_wygasniecia | date
+
 
 ### Zaplanowane_przypomnienia:
 id | int | auto_increment | primary_key
+
 id_dokumentu | int | foreign_key -> Dokumenty.id
+
 Data wydania | date 
+
 Status | string
+
 
 ### Dokument_Historia:
 id | int | auto_increment | primary_key
+
 idDokumentu | int | foreign_key -> Dokumenty.id
+
 Data_zmiany | date
+
 Tresc_zmiany | string
+
 
 
