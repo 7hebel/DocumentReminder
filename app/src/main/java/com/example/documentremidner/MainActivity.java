@@ -1,6 +1,13 @@
 package com.example.documentremidner;
 
+import android.content.res.Resources;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -8,6 +15,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -27,5 +36,59 @@ public class MainActivity extends AppCompatActivity {
         TextView stat_ilosc_wygasajacych_dokumentow_txt = findViewById(R.id.stat_ilosc_wygasajacych_dokumentow_txt);
         TextView stat_ilosc_niewaznych_dokumentow_txt = findViewById(R.id.stat_ilosc_niewaznych_dokumentow_txt);
 
+        ListView sekcja_wszystkie_dokumenty = findViewById(R.id.sekcja_wszystkie_dokumenty);
+        ListView sekcja_dokumenty_wymagajace_uwagi = findViewById(R.id.sekcja_dokumenty_wymagajace_uwagi);
+
+        // TODO: narazie testowe dane, potem zamiast String obiekty typu Dokument
+
+        ArrayAdapter<String> wszystkie_dokumenty_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+        ArrayAdapter<String> dokumenty_wymagajace_uwagi_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+
+        dokumenty_wymagajace_uwagi_adapter.add("test");
+        wszystkie_dokumenty_adapter.add("test");
+
+        sekcja_dokumenty_wymagajace_uwagi.setAdapter(dokumenty_wymagajace_uwagi_adapter);
+        sekcja_wszystkie_dokumenty.setAdapter(wszystkie_dokumenty_adapter);
+    }
+
+
+
+    protected LinearLayout komponentDokumentu() {
+        // TODO: przyjmować dane dokumentu jako parametr i ustawić wartości
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.HORIZONTAL);
+        layout.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+
+        TextView txt_nazwa = new TextView(this);
+        txt_nazwa.setText("Nazwa testowa");
+
+        TextView txt_status = new TextView(this);
+        int status = 0; // TODO: tymaczasowa, później brać status dokumentu
+        Resources res = getResources();
+
+        switch (status) {
+            case 0:
+                txt_status.setText("(ważny)");
+                txt_status.setTextColor(res.getColor(R.color.textDokumentWazny));
+                 break;
+            case 1:
+                txt_status.setText("(wygasający)");
+                txt_status.setTextColor(res.getColor(R.color.textDokumentWygasajacy));
+                break;
+            case 2:
+                txt_status.setText("(nieważny)");
+                txt_status.setTextColor(res.getColor(R.color.textDokumentPrzeterminowany));
+                break;
+        }
+
+        TextView txt_znak_prawo = new TextView(this);
+        txt_znak_prawo.setText(">");
+
+        layout.addView(txt_nazwa);
+        layout.addView(txt_status);
+        layout.addView(txt_znak_prawo);
+
+        return layout;
     }
 }

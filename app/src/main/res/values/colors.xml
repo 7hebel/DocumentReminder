@@ -3,4 +3,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="headerGray">#c6ccca</color>
+    <color name="textDokumentWazny">#30d121</color>
+    <color name="textDokumentWygasajacy">#d15921</color>
+    <color name="textDokumentPrzeterminowany">#d12121</color>
+
 </resources>

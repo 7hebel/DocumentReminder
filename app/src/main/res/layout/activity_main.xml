@@ -82,6 +82,7 @@
             android:orientation="vertical"
             android:background="#EFD199"
             android:layout_marginStart="4dp"
+
             android:padding="12dp"
             >
             <TextView
@@ -138,5 +139,29 @@
         android:text="Dokumenty wymagające uwagi:"
         />
 
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/sekcja_dokumenty_wymagajace_uwagi"
+        android:orientation="vertical"
+        android:layout_marginLeft="8dp"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:textSize="16sp"
+        android:layout_marginStart="8dp"
+        android:textFontWeight="600"
+        android:text="Wszystkie dokumenty:"
+        />
+
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/sekcja_wszystkie_dokumenty"
+        android:orientation="vertical"
+        android:layout_marginLeft="8dp"/>
 
 </LinearLayout>
