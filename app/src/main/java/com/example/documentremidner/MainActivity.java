@@ -1,5 +1,6 @@
 package com.example.documentremidner;
 
+import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -32,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+
+
         TextView stat_ilosc_wszystkich_dokumentow_txt = findViewById(R.id.stat_ilosc_wszystkich_dokumentow_txt);
         TextView stat_ilosc_waznych_dokumentow = findViewById(R.id.stat_ilosc_waznych_dokumentow_txt);
         TextView stat_ilosc_wygasajacych_dokumentow_txt = findViewById(R.id.stat_ilosc_wygasajacych_dokumentow_txt);
@@ -52,6 +55,11 @@ public class MainActivity extends AppCompatActivity {
 
         sekcja_dokumenty_wymagajace_uwagi.setAdapter(dokumenty_wymagajace_uwagi_adapter);
         sekcja_wszystkie_dokumenty.setAdapter(wszystkie_dokumenty_adapter);
+
+        btn_dodaj_dokument.setOnClickListener(e->{
+            Intent i = new Intent(MainActivity.this, DodawanieDokumentowActivity.class);
+            startActivity(i);
+        });
     }
 
 

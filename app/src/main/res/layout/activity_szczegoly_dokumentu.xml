@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="(Nazwa dokumentu)"
+        android:id="@+id/nazwaDokumentu"
+        android:textAlignment="center"
+        android:textSize="24dp"
+        android:background="@color/headerGray"
+        android:paddingVertical="8dp"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+     <LinearLayout
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+         android:orientation="horizontal"
+
+         >
+
+         <Button
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:clickable="false"
+             android:backgroundTint="#8BBEFF"
+             android:textColor="@color/black"
+             android:id="@+id/kategoriaDokumentu"
+             android:text="Kategoria"
+             android:layout_marginRight="10dp"/>
+
+
+         <Button
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:clickable="false"
+             android:textColor="@color/black"
+             android:backgroundTint="#B4F67D"
+             android:id="@+id/statusDokumentu"
+             android:text="Status"
+             />
+     </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(Opis...  )"
+            android:id="@+id/opis"
+            android:padding="10dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="3px"
+            android:padding="10dp"
+            android:background="@color/headerGray"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Data wydania"
+            android:padding="5dp"/>
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="07/09/2026"
+            android:background="@color/headerGray"
+            android:id="@+id/wydanie"
+            android:focusable="false"
+            android:clickable="false"
+            android:padding="5dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Data wygaśnięcia"
+            android:padding="5dp"/>
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="5dp"
+            android:focusable="false"
+            android:clickable="false"
+            android:hint="07/09/2026"
+            android:background="@color/headerGray"
+            android:id="@+id/wygasniecie"
+            android:padding="5dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="3px"
+            android:padding="5dp"
+            android:background="@color/headerGray"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Historia dokumentu:"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/historiaDokumentu"
+            android:text="* Wydano dokument - 07/09/2027 \n * Edytowano dokument - 07/09/2027"
+            android:padding="10dp"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Zarządzaj dokumentem:"
+            android:padding="5dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:layout_width="wrap_content"
+                android:text="Odnów"
+                android:id="@+id/odnow"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="10dp"/>
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/headerGray"
+                android:layout_marginRight="10dp"
+                android:id="@+id/edytuj"
+                android:text="Edytuj"/>
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/usun"
+                android:backgroundTint="#E93F3F"
+                android:text="Usuń"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:text="Wróć"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:id="@+id/wroc"/>
+
+</LinearLayout>

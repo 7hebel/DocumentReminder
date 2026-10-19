@@ -24,6 +24,11 @@
             android:name=".DodawanieDokumentowActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SzczegolyDokumentu"
+            android:exported="false"
+            android:theme="@style/Theme.DocumentRemidner"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
