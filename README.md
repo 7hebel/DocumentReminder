@@ -52,5 +52,5 @@ Data_zmiany | date
 
 Tresc_zmiany | string
 
-
+![Baza Danych Schemat](dbdesign_screen.png)
 
