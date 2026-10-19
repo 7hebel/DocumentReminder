@@ -2,6 +2,8 @@ package com.example.documentremidner;
 
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 
@@ -23,11 +25,22 @@ public class DodawanieDokumentowActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        Spinner spinner = findViewById(R.id.kategorie);
+        Spinner spinner_kategoria = findViewById(R.id.kategorie);
         String[] kategorie = getResources().getStringArray(R.array.kategorie);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
                 android.R.layout.simple_spinner_item, kategorie);
-        spinner.setAdapter(adapter);
+        spinner_kategoria.setAdapter(adapter);
+
+        EditText nazwa = findViewById(R.id.nazwa);
+        EditText opis = findViewById(R.id.opis);
+        EditText dataWydania = findViewById(R.id.dataWydania);
+        EditText dataWygasniecia = findViewById(R.id.dataWygasniecia);
+
+        Button btnDodajDokument = findViewById(R.id.btn_dodaj_dokument);
+
+        btnDodajDokument.setOnClickListener(e -> {
+
+        });
 
     }
 }

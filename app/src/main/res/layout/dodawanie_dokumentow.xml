@@ -87,7 +87,9 @@
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Dodaj" />
+            android:text="Dodaj"
+            android:id="@+id/btn_dodaj_dokument"
+            />
 
     </LinearLayout>
 

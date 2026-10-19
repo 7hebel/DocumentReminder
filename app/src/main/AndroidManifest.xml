@@ -29,6 +29,10 @@
             android:exported="false"
             android:theme="@style/Theme.DocumentRemidner"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".edytowanie_dokumetow"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
