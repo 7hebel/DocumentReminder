@@ -129,6 +129,13 @@
 
     </LinearLayout>
 
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dodaj dokument"
+        android:layout_marginHorizontal="4dp"
+        android:id="@+id/btn_dodaj_dokument"/>
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

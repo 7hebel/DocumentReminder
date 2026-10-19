@@ -4,6 +4,7 @@ import android.content.res.Resources;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListAdapter;
@@ -35,6 +36,8 @@ public class MainActivity extends AppCompatActivity {
         TextView stat_ilosc_waznych_dokumentow = findViewById(R.id.stat_ilosc_waznych_dokumentow_txt);
         TextView stat_ilosc_wygasajacych_dokumentow_txt = findViewById(R.id.stat_ilosc_wygasajacych_dokumentow_txt);
         TextView stat_ilosc_niewaznych_dokumentow_txt = findViewById(R.id.stat_ilosc_niewaznych_dokumentow_txt);
+
+        Button btn_dodaj_dokument = findViewById(R.id.btn_dodaj_dokument);
 
         ListView sekcja_wszystkie_dokumenty = findViewById(R.id.sekcja_wszystkie_dokumenty);
         ListView sekcja_dokumenty_wymagajace_uwagi = findViewById(R.id.sekcja_dokumenty_wymagajace_uwagi);
