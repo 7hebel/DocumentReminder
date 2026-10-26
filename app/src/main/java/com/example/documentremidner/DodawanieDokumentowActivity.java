@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,7 +14,31 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.documentremidner.database.AppDatabase;
+import com.example.documentremidner.database.DokumentEntity;
+import com.example.documentremidner.database.HistoriaDokumentuEntity;
+import com.example.documentremidner.database.ZaplanowanePrzypomineniaEntity;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
+
+
+
+
 public class DodawanieDokumentowActivity extends AppCompatActivity {
+
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+
+    public boolean isValidDate(String dateStr) {
+        try {
+            return LocalDate.parse(dateStr, this.formatter) != null;
+        } catch (Exception e) { return false; }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +64,55 @@ public class DodawanieDokumentowActivity extends AppCompatActivity {
         Button btnDodajDokument = findViewById(R.id.btn_dodaj_dokument);
 
         btnDodajDokument.setOnClickListener(e -> {
+            if (nazwa.getText().toString().isBlank()) {
+                Toast.makeText(this, "Nieprawdiłowa nazwa", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (opis.getText().toString().isBlank()) {
+                Toast.makeText(this, "Nieprawdiłowy opis", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!isValidDate(dataWydania.getText().toString())) {
+                Toast.makeText(this, "Nieprawdiłowa data wydania", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!isValidDate(dataWygasniecia.getText().toString())) {
+                Toast.makeText(this, "Nieprawdiłowa data wygaśnięcia", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+                AppDatabase database = AppDatabase.getInstance(this);
+
+                // Nowy dokument w bazie
+                long idDokumentu = database.dokumentDao().insert(new DokumentEntity(
+                        nazwa.getText().toString(),
+                        opis.getText().toString(),
+                        spinner_kategoria.getSelectedItem().toString(),
+                        LocalDate.parse(dataWydania.getText().toString(), this.formatter),
+                        LocalDate.parse(dataWygasniecia.getText().toString(), this.formatter)
+                ));
+
+                // Nowe zaplanowane przypomnienie na 3 dni przed wygasnieciem
+                database.zaplanowanePrzypomineniaDao().insert(new ZaplanowanePrzypomineniaEntity(
+                        idDokumentu,
+                        LocalDate.parse(dataWygasniecia.getText().toString(), this.formatter).minusDays(3)
+                ));
+
+                // Nowe wydarzenia w historii dokumentu
+                database.historiaDokumentuDao().insert(new HistoriaDokumentuEntity(
+                        idDokumentu, LocalDate.parse(dataWydania.getText().toString(), this.formatter), "Wydano dokument"
+                ));
+                database.historiaDokumentuDao().insert(new HistoriaDokumentuEntity(
+                        idDokumentu, LocalDate.now(), "Utworzono dokument w aplikacji"
+                ));
+
+                finish();
+            });
+
 
         });
 

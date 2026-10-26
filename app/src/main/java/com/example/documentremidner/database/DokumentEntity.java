@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public class DokumentEntity {
 
     @PrimaryKey(autoGenerate = true)
-    public int id;
+    public long id;
 
     public String tytul;
     public String opis;

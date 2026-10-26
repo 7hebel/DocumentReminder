@@ -18,10 +18,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.documentremidner.database.AppDatabase;
+import com.example.documentremidner.database.DokumentDAO;
+import com.example.documentremidner.database.DokumentEntity;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-
+    TextView stat_ilosc_wszystkich_dokumentow_txt;
+    TextView stat_ilosc_waznych_dokumentow;
+    TextView stat_ilosc_wygasajacych_dokumentow_txt;
+    TextView stat_ilosc_niewaznych_dokumentow_txt;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,12 +42,12 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        AppDatabase database = AppDatabase.getInstance(this);
 
-
-        TextView stat_ilosc_wszystkich_dokumentow_txt = findViewById(R.id.stat_ilosc_wszystkich_dokumentow_txt);
-        TextView stat_ilosc_waznych_dokumentow = findViewById(R.id.stat_ilosc_waznych_dokumentow_txt);
-        TextView stat_ilosc_wygasajacych_dokumentow_txt = findViewById(R.id.stat_ilosc_wygasajacych_dokumentow_txt);
-        TextView stat_ilosc_niewaznych_dokumentow_txt = findViewById(R.id.stat_ilosc_niewaznych_dokumentow_txt);
+        stat_ilosc_wszystkich_dokumentow_txt = findViewById(R.id.stat_ilosc_wszystkich_dokumentow_txt);
+        stat_ilosc_waznych_dokumentow = findViewById(R.id.stat_ilosc_waznych_dokumentow_txt);
+        stat_ilosc_wygasajacych_dokumentow_txt = findViewById(R.id.stat_ilosc_wygasajacych_dokumentow_txt);
+        stat_ilosc_niewaznych_dokumentow_txt = findViewById(R.id.stat_ilosc_niewaznych_dokumentow_txt);
 
         Button btn_dodaj_dokument = findViewById(R.id.btn_dodaj_dokument);
 
@@ -51,7 +60,10 @@ public class MainActivity extends AppCompatActivity {
         ArrayAdapter<String> dokumenty_wymagajace_uwagi_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
 
         dokumenty_wymagajace_uwagi_adapter.add("test");
-        wszystkie_dokumenty_adapter.add("test");
+
+//        database.dokumentDao().getAll().forEach((DokumentEntity d) -> {
+//            wszystkie_dokumenty_adapter.add(d.tytul);
+//        });
 
         sekcja_dokumenty_wymagajace_uwagi.setAdapter(dokumenty_wymagajace_uwagi_adapter);
         sekcja_wszystkie_dokumenty.setAdapter(wszystkie_dokumenty_adapter);
@@ -60,7 +72,34 @@ public class MainActivity extends AppCompatActivity {
             Intent i = new Intent(MainActivity.this, DodawanieDokumentowActivity.class);
             startActivity(i);
         });
+
+
     }
+
+    @Override
+    protected void onResume() {
+        // odświeżanie danych po powrocie z innego Activity
+        super.onResume();
+
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            LocalDate today = LocalDate.now();
+            LocalDate sevenDaysFromNow = today.plusDays(7);
+            DokumentDAO dao = AppDatabase.getInstance(this).dokumentDao();
+
+            List<DokumentEntity> wszystkieDokumenty = dao.getAll();
+            List<DokumentEntity> wazneDokumenty = dao.getDocuments_wazne(sevenDaysFromNow);
+            List<DokumentEntity> wygasajaceDokumenty = dao.getDocuments_wygasajace(today, sevenDaysFromNow);
+            List<DokumentEntity> przeterminowaneDokumenty = dao.getDocuments_przeterminowane(today);
+
+            runOnUiThread(() -> {
+                stat_ilosc_wszystkich_dokumentow_txt.setText(String.valueOf(wszystkieDokumenty != null ? wszystkieDokumenty.size() : 0));
+                stat_ilosc_waznych_dokumentow.setText(String.valueOf(wazneDokumenty != null ? wazneDokumenty.size() : 0));
+                stat_ilosc_wygasajacych_dokumentow_txt.setText(String.valueOf(wygasajaceDokumenty != null ? wygasajaceDokumenty.size() : 0));
+                stat_ilosc_niewaznych_dokumentow_txt.setText(String.valueOf(przeterminowaneDokumenty != null ? przeterminowaneDokumenty.size() : 0));
+            });
+        });
+    }
+
 
 
 

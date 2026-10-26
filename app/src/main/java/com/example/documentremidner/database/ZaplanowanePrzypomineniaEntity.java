@@ -21,10 +21,10 @@ import java.time.LocalDate;
 public class ZaplanowanePrzypomineniaEntity {
 
     @PrimaryKey(autoGenerate = true)
-    public int id;
+    public long id;
 
     @ColumnInfo(name = "id_dokumentu")
-    public int id_dokumentu;
+    public long id_dokumentu;
 
     @ColumnInfo(name = "data_wydania")
     public LocalDate data_wydania;
@@ -33,9 +33,8 @@ public class ZaplanowanePrzypomineniaEntity {
     public String status;
 
     public ZaplanowanePrzypomineniaEntity(
-            int id_dokumentu,
-            LocalDate data_wydania,
-            String status
+            long id_dokumentu,
+            LocalDate data_wydania
     ) {
         this.id_dokumentu = id_dokumentu;
         this.data_wydania = data_wydania;

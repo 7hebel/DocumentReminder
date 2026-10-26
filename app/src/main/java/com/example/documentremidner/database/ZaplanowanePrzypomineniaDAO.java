@@ -24,13 +24,13 @@ public interface ZaplanowanePrzypomineniaDAO {
     List<ZaplanowanePrzypomineniaEntity> getAll();
 
     @Query("SELECT * FROM ZaplanowanePrzypomnienia WHERE id = :id")
-    ZaplanowanePrzypomineniaEntity getById(int id);
+    ZaplanowanePrzypomineniaEntity getById(long id);
 
     @Query("SELECT * FROM ZaplanowanePrzypomnienia WHERE id_dokumentu = :idDokumentu")
-    List<ZaplanowanePrzypomineniaEntity> getByDokumentId(int idDokumentu);
+    List<ZaplanowanePrzypomineniaEntity> getByDokumentId(long idDokumentu);
 
     @Query("DELETE FROM ZaplanowanePrzypomnienia WHERE id_dokumentu = :idDokumentu")
-    void deleteByDokumentId(int idDokumentu);
+    void deleteByDokumentId(long idDokumentu);
 
     @Query("SELECT * FROM ZaplanowanePrzypomnienia WHERE status = :status")
     List<ZaplanowanePrzypomineniaEntity> getByStatus(String status);

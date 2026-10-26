@@ -6,13 +6,14 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Dao
 public interface DokumentDAO {
 
     @Insert
-    void insert(DokumentEntity item);
+    long insert(DokumentEntity item);
 
     @Update
     void update(DokumentEntity item);
@@ -25,4 +26,13 @@ public interface DokumentDAO {
 
     @Query("DELETE FROM Dokumenty")
     void deleteAll();
+
+    @Query("SELECT * FROM Dokumenty WHERE data_wygasniecia > :limitDate")
+    List<DokumentEntity> getDocuments_wazne(LocalDate limitDate);
+
+    @Query("SELECT * FROM Dokumenty WHERE data_wygasniecia >= :today AND data_wygasniecia <= :limitDate")
+    List<DokumentEntity> getDocuments_wygasajace(LocalDate today, LocalDate limitDate);
+
+    @Query("SELECT * FROM Dokumenty WHERE data_wygasniecia < :today")
+    List<DokumentEntity> getDocuments_przeterminowane(LocalDate today);
 }

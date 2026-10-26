@@ -24,11 +24,11 @@ public interface HistoriaDokumentuDAO {
     List<HistoriaDokumentuEntity> getAll();
 
     @Query("SELECT * FROM HistoriaDokumentu WHERE id = :id")
-    HistoriaDokumentuEntity getById(int id);
+    HistoriaDokumentuEntity getById(long id);
 
     @Query("SELECT * FROM HistoriaDokumentu WHERE idDokumentu = :idDokumentu ORDER BY Data_zmiany DESC")
-    List<HistoriaDokumentuEntity> getByDokumentId(int idDokumentu);
+    List<HistoriaDokumentuEntity> getByDokumentId(long idDokumentu);
 
     @Query("DELETE FROM HistoriaDokumentu WHERE idDokumentu = :idDokumentu")
-    void deleteByDokumentId(int idDokumentu);
+    void deleteByDokumentId(long idDokumentu);
 }

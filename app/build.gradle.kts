@@ -4,6 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.documentremidner"
+
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -42,12 +43,17 @@ dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
+    implementation(libs.core.i18n)
     implementation(libs.material)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-    implementation("androidx.room:room-runtime:2.8.5")
-}
 
+    // Baza danych Room - wersja stabilna
+    implementation("androidx.room:room-runtime:2.6.1")
+
+    // NAPRAWA: Klasyczny procesor adnotacji dla Javy w zapisie KTS
+    annotationProcessor("androidx.room:room-compiler:2.6.1")
+}

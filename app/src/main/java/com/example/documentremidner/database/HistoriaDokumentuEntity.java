@@ -21,10 +21,10 @@ import java.time.LocalDate;
 public class HistoriaDokumentuEntity {
 
     @PrimaryKey(autoGenerate = true)
-    public int id;
+    public long id;
 
     @ColumnInfo(name = "idDokumentu")
-    public int idDokumentu;
+    public long idDokumentu;
 
     @ColumnInfo(name = "Data_zmiany")
     public LocalDate dataZmiany;
@@ -33,7 +33,7 @@ public class HistoriaDokumentuEntity {
     public String trescZmiany;
 
     public HistoriaDokumentuEntity(
-            int idDokumentu,
+            long idDokumentu,
             LocalDate dataZmiany,
             String trescZmiany
     ) {
