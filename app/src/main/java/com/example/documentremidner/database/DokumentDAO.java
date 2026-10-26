@@ -27,6 +27,9 @@ public interface DokumentDAO {
     @Query("DELETE FROM Dokumenty")
     void deleteAll();
 
+    @Query("SELECT * FROM Dokumenty WHERE id = :id")
+    DokumentEntity getDocument(long id);
+
     @Query("SELECT * FROM Dokumenty WHERE data_wygasniecia > :limitDate")
     List<DokumentEntity> getDocuments_wazne(LocalDate limitDate);
 

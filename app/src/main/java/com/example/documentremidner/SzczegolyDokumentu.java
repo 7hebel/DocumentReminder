@@ -1,6 +1,7 @@
 package com.example.documentremidner;
 
 import android.content.DialogInterface;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,6 +14,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.documentremidner.database.AppDatabase;
+import com.example.documentremidner.database.DokumentEntity;
+import com.example.documentremidner.database.HistoriaDokumentuEntity;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 public class SzczegolyDokumentu extends AppCompatActivity {
     Button odnow, status, edytuj, usun, wroc, kategoria;
@@ -30,7 +40,12 @@ public class SzczegolyDokumentu extends AppCompatActivity {
 
         });
 
-            String m_Text = "";
+
+        long dokumentId = getIntent().getLongExtra("id", -1);
+        if (dokumentId == -1) { finish(); };
+
+
+        String m_Text = "";
 
         odnow = findViewById(R.id.odnow);
         edytuj = findViewById(R.id.edytuj);
@@ -44,32 +59,48 @@ public class SzczegolyDokumentu extends AppCompatActivity {
         historia = findViewById(R.id.historiaDokumentu);
         nazwaDokumentu = findViewById(R.id.nazwaDokumentu);
 
-        uzupelnijDane();
+        AppDatabase database = AppDatabase.getInstance(this);
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            DokumentEntity dokument = database.dokumentDao().getDocument(dokumentId);
+            kategoria.setText(dokument.kategoria);
+            opis.setText(dokument.opis);
+            dataWygasniecia.setText(dokument.data_wygasniecia.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+            dataWydania.setText(dokument.data_wydania.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+            nazwaDokumentu.setText(dokument.tytul);
+
+            long dniDoWygasniecia = ChronoUnit.DAYS.between(LocalDate.now(), dokument.data_wygasniecia);
+
+            if (dniDoWygasniecia < 0) {
+                status.setText("Nieważny");
+                status.setBackgroundColor(getColor(R.color.textDokumentPrzeterminowany));
+
+            } else if (dniDoWygasniecia <= 7) {
+                status.setText("Wygasa");
+                status.setBackgroundColor(getColor(R.color.textDokumentWygasajacy));
+            } else {
+                status.setText("Ważny");
+                status.setBackgroundColor(getColor(R.color.textDokumentWazny));
+            }
+
+            List<HistoriaDokumentuEntity> historiaDokumentu = database.historiaDokumentuDao().getByDokumentId(dokumentId);
+
+            StringBuilder tresc_historii = new StringBuilder();
+            for (HistoriaDokumentuEntity h: historiaDokumentu) {
+                tresc_historii.append("- ").append(h.dataZmiany.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append(" - ").append(h.trescZmiany).append("\n");
+            }
+            historia.setText(tresc_historii);
+
+
+        });
+
 
         odnow.setOnClickListener(e->{
         
         });
+
+        wroc.setOnClickListener(e -> {finish();});
     }
-    String[] historiaTablica = {"Wydano dokument - 20/01/2026", "Edytowano dokument - 20/01/2026", "Odnowiono dokument - 20/01/2026"};
 
-    //Todo: Dodać parametry wejściowe dla funkcji z bazy danych
-    void uzupelnijDane() {
-        status.setText("Aktywne");
-        //status.setBackgroundColor();
-
-        opis.setText("Opis dokumentu");
-
-        dataWydania.setText("12/10/2026");
-
-        dataWygasniecia.setText("12/12/2026");
-
-        String infoHistoria = "";
-        for(int i = 0; i < historiaTablica.length; i++){
-            infoHistoria += "• " + historiaTablica[i] + "\n";
-        }
-        historia.setText(infoHistoria);
-
-    };
 
 
 

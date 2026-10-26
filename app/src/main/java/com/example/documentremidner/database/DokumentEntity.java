@@ -31,4 +31,9 @@ public class DokumentEntity {
         this.data_wydania = data_wydania;
         this.data_wygasniecia = data_wygasniecia;
     }
+
+    @Override
+    public String toString() {
+        return this.tytul;
+    }
 }

@@ -31,6 +31,13 @@ public class MainActivity extends AppCompatActivity {
     TextView stat_ilosc_waznych_dokumentow;
     TextView stat_ilosc_wygasajacych_dokumentow_txt;
     TextView stat_ilosc_niewaznych_dokumentow_txt;
+
+    ListView sekcja_wszystkie_dokumenty;
+    ListView sekcja_dokumenty_wymagajace_uwagi;
+
+    ArrayAdapter<DokumentEntity> wszystkie_dokumenty_adapter;
+    ArrayAdapter<DokumentEntity> dokumenty_wymagajace_uwagi_adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,7 +49,6 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        AppDatabase database = AppDatabase.getInstance(this);
 
         stat_ilosc_wszystkich_dokumentow_txt = findViewById(R.id.stat_ilosc_wszystkich_dokumentow_txt);
         stat_ilosc_waznych_dokumentow = findViewById(R.id.stat_ilosc_waznych_dokumentow_txt);
@@ -51,19 +57,11 @@ public class MainActivity extends AppCompatActivity {
 
         Button btn_dodaj_dokument = findViewById(R.id.btn_dodaj_dokument);
 
-        ListView sekcja_wszystkie_dokumenty = findViewById(R.id.sekcja_wszystkie_dokumenty);
-        ListView sekcja_dokumenty_wymagajace_uwagi = findViewById(R.id.sekcja_dokumenty_wymagajace_uwagi);
+        sekcja_wszystkie_dokumenty = findViewById(R.id.sekcja_wszystkie_dokumenty);
+        sekcja_dokumenty_wymagajace_uwagi = findViewById(R.id.sekcja_dokumenty_wymagajace_uwagi);
 
-        // TODO: narazie testowe dane, potem zamiast String obiekty typu Dokument
-
-        ArrayAdapter<String> wszystkie_dokumenty_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        ArrayAdapter<String> dokumenty_wymagajace_uwagi_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-
-        dokumenty_wymagajace_uwagi_adapter.add("test");
-
-//        database.dokumentDao().getAll().forEach((DokumentEntity d) -> {
-//            wszystkie_dokumenty_adapter.add(d.tytul);
-//        });
+        wszystkie_dokumenty_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+        dokumenty_wymagajace_uwagi_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
 
         sekcja_dokumenty_wymagajace_uwagi.setAdapter(dokumenty_wymagajace_uwagi_adapter);
         sekcja_wszystkie_dokumenty.setAdapter(wszystkie_dokumenty_adapter);
@@ -73,6 +71,23 @@ public class MainActivity extends AppCompatActivity {
             startActivity(i);
         });
 
+        sekcja_wszystkie_dokumenty.setOnItemClickListener((parent, view, position, id) -> {
+            DokumentEntity kliknietyDokument = wszystkie_dokumenty_adapter.getItem(position);
+            if (kliknietyDokument != null) {
+                Intent intent = new Intent(this, SzczegolyDokumentu.class);
+                intent.putExtra("id", kliknietyDokument.id);
+                startActivity(intent);
+            }
+        });
+        sekcja_dokumenty_wymagajace_uwagi.setOnItemClickListener((parent, view, position, id) -> {
+            DokumentEntity kliknietyDokument = wszystkie_dokumenty_adapter.getItem(position);
+            if (kliknietyDokument != null) {
+                Intent intent = new Intent(this, SzczegolyDokumentu.class);
+                intent.putExtra("id", kliknietyDokument.id);
+                startActivity(intent);
+            }
+        });
+
 
     }
 
@@ -80,15 +95,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         // odświeżanie danych po powrocie z innego Activity
         super.onResume();
+        AppDatabase database = AppDatabase.getInstance(this);
 
         java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
             LocalDate today = LocalDate.now();
-            LocalDate sevenDaysFromNow = today.plusDays(7);
+            LocalDate zaTydzien = today.plusDays(7);
             DokumentDAO dao = AppDatabase.getInstance(this).dokumentDao();
 
             List<DokumentEntity> wszystkieDokumenty = dao.getAll();
-            List<DokumentEntity> wazneDokumenty = dao.getDocuments_wazne(sevenDaysFromNow);
-            List<DokumentEntity> wygasajaceDokumenty = dao.getDocuments_wygasajace(today, sevenDaysFromNow);
+            List<DokumentEntity> wazneDokumenty = dao.getDocuments_wazne(zaTydzien);
+            List<DokumentEntity> wygasajaceDokumenty = dao.getDocuments_wygasajace(today, zaTydzien);
             List<DokumentEntity> przeterminowaneDokumenty = dao.getDocuments_przeterminowane(today);
 
             runOnUiThread(() -> {
@@ -96,6 +112,32 @@ public class MainActivity extends AppCompatActivity {
                 stat_ilosc_waznych_dokumentow.setText(String.valueOf(wazneDokumenty != null ? wazneDokumenty.size() : 0));
                 stat_ilosc_wygasajacych_dokumentow_txt.setText(String.valueOf(wygasajaceDokumenty != null ? wygasajaceDokumenty.size() : 0));
                 stat_ilosc_niewaznych_dokumentow_txt.setText(String.valueOf(przeterminowaneDokumenty != null ? przeterminowaneDokumenty.size() : 0));
+            });
+        });
+
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            runOnUiThread(() -> {
+                wszystkie_dokumenty_adapter.clear();
+                dokumenty_wymagajace_uwagi_adapter.clear();
+            });
+
+            database.dokumentDao().getAll().forEach((DokumentEntity d) -> {
+                runOnUiThread(() -> {
+                    wszystkie_dokumenty_adapter.add(d);
+                });
+            });
+
+            LocalDate today = LocalDate.now();
+            LocalDate zaTydzien = today.plusDays(7);
+            database.dokumentDao().getDocuments_wygasajace(today, zaTydzien).forEach((DokumentEntity d) -> {
+                runOnUiThread(() -> {
+                    dokumenty_wymagajace_uwagi_adapter.add(d);
+                });
+            });
+            database.dokumentDao().getDocuments_przeterminowane(today).forEach((DokumentEntity d) -> {
+                runOnUiThread(() -> {
+                    dokumenty_wymagajace_uwagi_adapter.add(d);
+                });
             });
         });
     }
