@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         sekcja_dokumenty_wymagajace_uwagi.setOnItemClickListener((parent, view, position, id) -> {
-            DokumentEntity kliknietyDokument = wszystkie_dokumenty_adapter.getItem(position);
+            DokumentEntity kliknietyDokument = dokumenty_wymagajace_uwagi_adapter.getItem(position);
             if (kliknietyDokument != null) {
                 Intent intent = new Intent(this, SzczegolyDokumentu.class);
                 intent.putExtra("id", kliknietyDokument.id);
@@ -163,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
             case 0:
                 txt_status.setText("(ważny)");
                 txt_status.setTextColor(res.getColor(R.color.textDokumentWazny));
-                 break;
+                break;
             case 1:
                 txt_status.setText("(wygasający)");
                 txt_status.setTextColor(res.getColor(R.color.textDokumentWygasajacy));

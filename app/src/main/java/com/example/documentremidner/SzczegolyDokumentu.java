@@ -1,19 +1,21 @@
-package com.example.documentremidner;
+    package com.example.documentremidner;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.text.InputType;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
-import androidx.annotation.ColorInt;
-import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+    import androidx.activity.EdgeToEdge;
+    import androidx.annotation.ColorInt;
+    import androidx.appcompat.app.AlertDialog;
+    import androidx.appcompat.app.AppCompatActivity;
+    import androidx.core.graphics.Insets;
+    import androidx.core.view.ViewCompat;
+    import androidx.core.view.WindowInsetsCompat;
 
 import com.example.documentremidner.database.AppDatabase;
 import com.example.documentremidner.database.DokumentEntity;
@@ -38,14 +40,13 @@ public class SzczegolyDokumentu extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
 
-        });
+            });
 
 
         long dokumentId = getIntent().getLongExtra("id", -1);
         if (dokumentId == -1) { finish(); };
 
 
-        String m_Text = "";
 
         odnow = findViewById(R.id.odnow);
         edytuj = findViewById(R.id.edytuj);
@@ -94,14 +95,47 @@ public class SzczegolyDokumentu extends AppCompatActivity {
         });
 
 
-        odnow.setOnClickListener(e->{
-        
-        });
 
-        wroc.setOnClickListener(e -> {finish();});
+            final String[] m_Text = {""};
+
+            odnow.setOnClickListener(e->{
+
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle("Podaj nową date wygaśnięcia:");
+
+                final EditText input = new EditText(this);
+                input.setInputType(InputType.TYPE_CLASS_TEXT);
+                input.setHint("07/09/2026");
+                builder.setView(input);
+                builder.setPositiveButton("Dodaj", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        m_Text[0] = input.getText().toString();
+                        dataWygasniecia.setText(m_Text[0]);
+                    }
+                });
+                builder.setNegativeButton("Wróć", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.cancel();
+                    }
+                });
+
+                builder.show();
+
+            });
+            wroc.setOnClickListener(e->{finish();});
+            edytuj.setOnClickListener(e->{
+                Intent intent = new Intent(this, edytowanie_dokumetow.class);
+                intent.putExtra("id", dokumentId);
+                startActivity(intent);
+            });
+        }
+
+
     }
 
 
 
 
-}

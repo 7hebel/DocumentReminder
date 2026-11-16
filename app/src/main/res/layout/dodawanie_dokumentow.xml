@@ -90,7 +90,14 @@
             android:text="Dodaj"
             android:id="@+id/btn_dodaj_dokument"
             />
-
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/headerGray"
+            android:textColor="@color/black"
+            android:text="Wróć"
+            android:id="@+id/btn_wroc"
+            />
     </LinearLayout>
 
 </LinearLayout>

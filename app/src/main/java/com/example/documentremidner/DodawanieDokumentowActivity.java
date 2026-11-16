@@ -62,7 +62,7 @@ public class DodawanieDokumentowActivity extends AppCompatActivity {
         EditText dataWygasniecia = findViewById(R.id.dataWygasniecia);
 
         Button btnDodajDokument = findViewById(R.id.btn_dodaj_dokument);
-
+        Button btnWroc = findViewById(R.id.btn_wroc);
         btnDodajDokument.setOnClickListener(e -> {
             if (nazwa.getText().toString().isBlank()) {
                 Toast.makeText(this, "Nieprawdiłowa nazwa", Toast.LENGTH_SHORT).show();
@@ -114,6 +114,9 @@ public class DodawanieDokumentowActivity extends AppCompatActivity {
             });
 
 
+        });
+        btnWroc.setOnClickListener(e->{
+            finish();
         });
 
     }
