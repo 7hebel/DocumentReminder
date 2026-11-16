@@ -77,19 +77,19 @@ Baza składa się z trzech tabel:
 - Po kliknięciu przycisku “Dodaj” użytkownik zostaje przekierowany do ekranu głównego.
 
 ## Szczegóły dokumentu - Na ekranie wyświetlają się szczegóły dokumentu, takie jak opis, status, kategoria, data wydania i wygaśnięcia, ale też historia dokumentu składająca się np. z daty dodania lub edytowania dokumentu. Jest też panel do zarządzania dokumentem składający się z przycisków “Odnów”, “Edytuj” ,”Usuń”, oraz przycisk “Wróć”
-	### Zdarzenia:
+### Zdarzenia:
 - Przycisk Odnów: Wyskakuje dialog do wpisania nowej daty wygaśnięcia.
 - Przycisk Edytuj: Przenosi użytkownika do ekranu edytowania dokumentu.
 - Przycisk Usuń: Usuwa dokument z bazy danych.
 - Przycisk Wróć: Prowadzi użytkownika do ekranu głównego.
  
 ## Szczegóły dokumentu / popup z formularzem odnowy - Pojawia się pop up z formularzem do wpisania nowej daty wygaśnięcia dokumentu.
-	### Zdarzenia:
+### Zdarzenia:
 -  Przycisk “Zatwierdź”: Zmienia datę wygaśnięcia dokumentu,  zapisuję zmianę do bazy i zamyka pop-up
 - Przycisk Anuluj: Zamyka pop-up.
 
 ## Edytowanie dokumentu - Wyświetla się formularz do wpisania zmian danych do dokumentu.
-	### Zdarzenia: 
+### Zdarzenia: 
 - Przycisk Anuluj: Zamyka ekran formularza i przekierowywuje do ekranu ze szczegółami dokumentu.
 - Przycisk Zatwierdź: Zapisuje zmiany do bazy danych i przekierowywuje do ekranu ze szczegółami dokumentu.
 
