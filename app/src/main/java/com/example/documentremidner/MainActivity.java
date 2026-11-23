@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-
+import android.view.Gravity;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -35,8 +35,8 @@ public class MainActivity extends AppCompatActivity {
     ListView sekcja_wszystkie_dokumenty;
     ListView sekcja_dokumenty_wymagajace_uwagi;
 
-    ArrayAdapter<DokumentEntity> wszystkie_dokumenty_adapter;
-    ArrayAdapter<DokumentEntity> dokumenty_wymagajace_uwagi_adapter;
+    DokumentAdapter wszystkie_dokumenty_adapter;
+    DokumentAdapter dokumenty_wymagajace_uwagi_adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,8 +60,8 @@ public class MainActivity extends AppCompatActivity {
         sekcja_wszystkie_dokumenty = findViewById(R.id.sekcja_wszystkie_dokumenty);
         sekcja_dokumenty_wymagajace_uwagi = findViewById(R.id.sekcja_dokumenty_wymagajace_uwagi);
 
-        wszystkie_dokumenty_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        dokumenty_wymagajace_uwagi_adapter = new ArrayAdapter<>(this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+        wszystkie_dokumenty_adapter = new DokumentAdapter(this);
+        dokumenty_wymagajace_uwagi_adapter = new DokumentAdapter(this);
 
         sekcja_dokumenty_wymagajace_uwagi.setAdapter(dokumenty_wymagajace_uwagi_adapter);
         sekcja_wszystkie_dokumenty.setAdapter(wszystkie_dokumenty_adapter);
@@ -93,89 +93,113 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
-        // odświeżanie danych po powrocie z innego Activity
         super.onResume();
+
         AppDatabase database = AppDatabase.getInstance(this);
 
         java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
-            LocalDate today = LocalDate.now();
-            LocalDate zaTydzien = today.plusDays(7);
-            DokumentDAO dao = AppDatabase.getInstance(this).dokumentDao();
-
-            List<DokumentEntity> wszystkieDokumenty = dao.getAll();
-            List<DokumentEntity> wazneDokumenty = dao.getDocuments_wazne(zaTydzien);
-            List<DokumentEntity> wygasajaceDokumenty = dao.getDocuments_wygasajace(today, zaTydzien);
-            List<DokumentEntity> przeterminowaneDokumenty = dao.getDocuments_przeterminowane(today);
-
-            runOnUiThread(() -> {
-                stat_ilosc_wszystkich_dokumentow_txt.setText(String.valueOf(wszystkieDokumenty != null ? wszystkieDokumenty.size() : 0));
-                stat_ilosc_waznych_dokumentow.setText(String.valueOf(wazneDokumenty != null ? wazneDokumenty.size() : 0));
-                stat_ilosc_wygasajacych_dokumentow_txt.setText(String.valueOf(wygasajaceDokumenty != null ? wygasajaceDokumenty.size() : 0));
-                stat_ilosc_niewaznych_dokumentow_txt.setText(String.valueOf(przeterminowaneDokumenty != null ? przeterminowaneDokumenty.size() : 0));
-            });
-        });
-
-        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
-            runOnUiThread(() -> {
-                wszystkie_dokumenty_adapter.clear();
-                dokumenty_wymagajace_uwagi_adapter.clear();
-            });
-
-            database.dokumentDao().getAll().forEach((DokumentEntity d) -> {
-                runOnUiThread(() -> {
-                    wszystkie_dokumenty_adapter.add(d);
-                });
-            });
 
             LocalDate today = LocalDate.now();
             LocalDate zaTydzien = today.plusDays(7);
-            database.dokumentDao().getDocuments_wygasajace(today, zaTydzien).forEach((DokumentEntity d) -> {
-                runOnUiThread(() -> {
-                    dokumenty_wymagajace_uwagi_adapter.add(d);
-                });
-            });
-            database.dokumentDao().getDocuments_przeterminowane(today).forEach((DokumentEntity d) -> {
-                runOnUiThread(() -> {
-                    dokumenty_wymagajace_uwagi_adapter.add(d);
-                });
+
+            DokumentDAO dao = database.dokumentDao();
+
+            List<DokumentEntity> wszystkie = dao.getAll();
+            List<DokumentEntity> wazne = dao.getDocuments_wazne(zaTydzien);
+            List<DokumentEntity> wygasajace = dao.getDocuments_wygasajace(today, zaTydzien);
+            List<DokumentEntity> przeterminowane = dao.getDocuments_przeterminowane(today);
+
+            List<Integer> statusyWszystkich = new ArrayList<>();
+
+            for (DokumentEntity d : wszystkie) {
+
+                boolean jestPrzeterminowany = przeterminowane.stream()
+                        .anyMatch(x -> x.id == d.id);
+
+                boolean jestWygasajacy = wygasajace.stream()
+                        .anyMatch(x -> x.id == d.id);
+
+                if (jestPrzeterminowany) {
+                    statusyWszystkich.add(2);
+                } else if (jestWygasajacy) {
+                    statusyWszystkich.add(1);
+                } else {
+                    statusyWszystkich.add(0);
+                }
+            }
+
+            List<DokumentEntity> wymagajaceUwagi = new ArrayList<>();
+            List<Integer> statusyUwagi = new ArrayList<>();
+
+            for (DokumentEntity d : wygasajace) {
+                wymagajaceUwagi.add(d);
+                statusyUwagi.add(1);
+            }
+
+            for (DokumentEntity d : przeterminowane) {
+                wymagajaceUwagi.add(d);
+                statusyUwagi.add(2);
+            }
+
+            runOnUiThread(() -> {
+
+                stat_ilosc_wszystkich_dokumentow_txt.setText(String.valueOf(wszystkie.size()));
+                stat_ilosc_waznych_dokumentow.setText(String.valueOf(wazne.size()));
+                stat_ilosc_wygasajacych_dokumentow_txt.setText(String.valueOf(wygasajace.size()));
+                stat_ilosc_niewaznych_dokumentow_txt.setText(String.valueOf(przeterminowane.size()));
+
+                wszystkie_dokumenty_adapter.setDokumenty(wszystkie, statusyWszystkich);
+
+                dokumenty_wymagajace_uwagi_adapter.setDokumenty(
+                        wymagajaceUwagi,
+                        statusyUwagi
+                );
             });
         });
     }
+    protected LinearLayout komponentDokumentu(DokumentEntity dokument, int status) {
 
-
-
-
-    protected LinearLayout komponentDokumentu() {
-        // TODO: przyjmować dane dokumentu jako parametr i ustawić wartości
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.HORIZONTAL);
-        layout.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        layout.setGravity(Gravity.CENTER_VERTICAL);
 
+        layout.setPadding(16, 12, 16, 12);
+
+        layout.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        ));
 
         TextView txt_nazwa = new TextView(this);
-        txt_nazwa.setText("Nazwa testowa");
+        txt_nazwa.setText(dokument.tytul);
+
+        txt_nazwa.setLayoutParams(new LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1
+        ));
 
         TextView txt_status = new TextView(this);
-        int status = 0; // TODO: tymaczasowa, później brać status dokumentu
-        Resources res = getResources();
 
         switch (status) {
             case 0:
                 txt_status.setText("(ważny)");
-                txt_status.setTextColor(res.getColor(R.color.textDokumentWazny));
+                txt_status.setTextColor(getResources().getColor(R.color.textDokumentWazny));
                 break;
+
             case 1:
                 txt_status.setText("(wygasający)");
-                txt_status.setTextColor(res.getColor(R.color.textDokumentWygasajacy));
+                txt_status.setTextColor(getResources().getColor(R.color.textDokumentWygasajacy));
                 break;
+
             case 2:
                 txt_status.setText("(nieważny)");
-                txt_status.setTextColor(res.getColor(R.color.textDokumentPrzeterminowany));
+                txt_status.setTextColor(getResources().getColor(R.color.textDokumentPrzeterminowany));
                 break;
         }
 
         TextView txt_znak_prawo = new TextView(this);
-        txt_znak_prawo.setText(">");
+        txt_znak_prawo.setText(" > ");
 
         layout.addView(txt_nazwa);
         layout.addView(txt_status);
