@@ -131,6 +131,24 @@ public class SzczegolyDokumentu extends AppCompatActivity {
                 intent.putExtra("id", dokumentId);
                 startActivity(intent);
             });
+            usun.setOnClickListener(e->{
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle("Czy na pewno usunąć dokument?");
+                builder.setPositiveButton("Tak", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        //usun sms
+                    }
+                });
+                builder.setNegativeButton("Nie", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.cancel();
+                    }
+                });
+
+                builder.show();
+            });
         }
 
 
