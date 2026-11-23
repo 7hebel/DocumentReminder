@@ -71,20 +71,6 @@
             android:hint="07/09/2026"
             android:inputType="date" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Data Wygaśnięcia"
-            android:textSize="20dp" />
-
-        <EditText
-            android:id="@+id/dataWygasniecia"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="15dp"
-            android:hint="07/09/2026"
-            android:inputType="date" />
-
         <Button
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

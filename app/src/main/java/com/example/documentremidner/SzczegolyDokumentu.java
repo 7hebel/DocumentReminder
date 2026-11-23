@@ -58,7 +58,6 @@ public class SzczegolyDokumentu extends AppCompatActivity {
         long dokumentId = getIntent().getLongExtra("id", -1);
         if (dokumentId == -1) { finish(); };
 
-
         odnow = findViewById(R.id.odnow);
         edytuj = findViewById(R.id.edytuj);
         usun = findViewById(R.id.usun);
@@ -128,8 +127,15 @@ public class SzczegolyDokumentu extends AppCompatActivity {
                         DokumentEntity dokument = database.dokumentDao().getDocument(dokumentId);
                         dokument.data_wygasniecia = LocalDate.parse(dataWygasniecia.getText().toString(), formatter);
                         database.dokumentDao().update(dokument);
+
+                        database.historiaDokumentuDao().insert(new HistoriaDokumentuEntity(
+                            dokumentId, LocalDate.now(), "Odnowiono dokument do: " + dataWygasniecia.getText().toString()
+                        ));
+
                         Toast.makeText(e.getContext(), "Odnowiono dokument", Toast.LENGTH_SHORT).show();
                     });
+
+
                 }
             });
             builder.setNegativeButton("Wróć", new DialogInterface.OnClickListener() {
@@ -161,6 +167,11 @@ public class SzczegolyDokumentu extends AppCompatActivity {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         //usun sms
+                        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+                            DokumentEntity dokument = database.dokumentDao().getDocument(dokumentId);
+                            database.dokumentDao().delete(dokument);
+                            finish();
+                        });
                     }
                 });
                 builder.setNegativeButton("Nie", new DialogInterface.OnClickListener() {
@@ -174,6 +185,63 @@ public class SzczegolyDokumentu extends AppCompatActivity {
             });
         }
 
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        long dokumentId = getIntent().getLongExtra("id", -1);
+        if (dokumentId == -1) { finish(); };
+
+        odnow = findViewById(R.id.odnow);
+        edytuj = findViewById(R.id.edytuj);
+        usun = findViewById(R.id.usun);
+        wroc = findViewById(R.id.wroc);
+        kategoria = findViewById(R.id.kategoriaDokumentu);
+        status = findViewById(R.id.statusDokumentu);
+        opis = findViewById(R.id.opis);
+        dataWydania = findViewById(R.id.wydanie);
+        dataWygasniecia = findViewById(R.id.wygasniecie);
+        historia = findViewById(R.id.historiaDokumentu);
+        nazwaDokumentu = findViewById(R.id.nazwaDokumentu);
+
+        AppDatabase database = AppDatabase.getInstance(this);
+        java.util.concurrent.Executors.newSingleThreadExecutor().execute(() -> {
+            DokumentEntity dokument = database.dokumentDao().getDocument(dokumentId);
+            runOnUiThread(() -> {
+                kategoria.setText(dokument.kategoria);
+                opis.setText(dokument.opis);
+                dataWygasniecia.setText(dokument.data_wygasniecia.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                dataWydania.setText(dokument.data_wydania.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                nazwaDokumentu.setText(dokument.tytul);
+
+                long dniDoWygasniecia = ChronoUnit.DAYS.between(LocalDate.now(), dokument.data_wygasniecia);
+
+                if (dniDoWygasniecia < 0) {
+                    status.setText("Nieważny");
+                    status.setBackgroundColor(getColor(R.color.textDokumentPrzeterminowany));
+
+                } else if (dniDoWygasniecia <= 7) {
+                    status.setText("Wygasa");
+                    status.setBackgroundColor(getColor(R.color.textDokumentWygasajacy));
+                } else {
+                    status.setText("Ważny");
+                    status.setBackgroundColor(getColor(R.color.textDokumentWazny));
+                }
+            });
+
+            List<HistoriaDokumentuEntity> historiaDokumentu = database.historiaDokumentuDao().getByDokumentId(dokumentId);
+
+            runOnUiThread(() -> {
+                StringBuilder tresc_historii = new StringBuilder();
+                for (HistoriaDokumentuEntity h: historiaDokumentu) {
+                    tresc_historii.append("- ").append(h.dataZmiany.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append(" - ").append(h.trescZmiany).append("\n");
+                }
+                historia.setText(tresc_historii);
+            });
+        });
+
+    };
 
     }
 
